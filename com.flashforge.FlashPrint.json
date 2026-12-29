@@ -40,10 +40,9 @@
             "build-commands": [
                 "install -D flashprint.sh /app/bin/FlashPrint",
                 "install -D /usr/bin/ar /app/bin/ar",
-                "install -t /app/lib /usr/lib/x86_64-linux-gnu/libsframe.so.2",
                 "install -D /usr/bin/desktop-file-install /app/bin/desktop-file-install",
                 "mkdir -p /app/lib",
-                "ARCH_TRIPLE=$(gcc --print-multiarch) && cp /usr/lib/${ARCH_TRIPLE}/libbfd-*.so /app/lib",
+                "ARCH_TRIPLE=$(gcc --print-multiarch) && cp /usr/lib/${ARCH_TRIPLE}/libbfd-*.so /usr/lib/${ARCH_TRIPLE}/libsframe.so.* /app/lib",
                 "install -Dm644 ${FLATPAK_ID}.metainfo.xml /app/share/metainfo/${FLATPAK_ID}.metainfo.xml",
                 "install -D ${FLATPAK_ID}.svg /app/share/icons/hicolor/scalable/apps/${FLATPAK_ID}.svg",
                 "install -D ${FLATPAK_ID}.desktop /app/share/applications/${FLATPAK_ID}.desktop",
