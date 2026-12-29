@@ -1,0 +1,4 @@
+inputs:
+  # Not devenv-nixpkgs: it lacks a cached build of a flatpak-builder dependency
+  nixpkgs:
+    url: github:NixOS/nixpkgs/nixos-unstable

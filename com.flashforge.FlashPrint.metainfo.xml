@@ -12,6 +12,8 @@
       with its line of 3D printers, featuring a 3D viewer, scaling and cutting abilities,
       and multiple printer related configuration options. It also sports an expert mode for
       more experienced users.</p>
+    <p>This is an unofficial package with a workaround for a crash when searching for
+      printers. It is not affiliated with or supported by Flashforge.</p>
   </description>
   <launchable type="desktop-id">com.flashforge.FlashPrint.desktop</launchable>
   <screenshots>

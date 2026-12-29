@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FlashPrint Flatpak (unofficial)</title>
+<style>
+  :root { color-scheme: light dark; }
+  body { font: 1rem/1.6 system-ui, sans-serif; max-width: 42rem; margin: 3rem auto; padding: 0 1rem; }
+  pre { overflow-x: auto; padding: 1rem; border: 1px solid #8886; border-radius: .4rem; }
+</style>
+<h1>FlashPrint Flatpak (unofficial)</h1>
+<p>FlashPrint 5.8.7 for Linux crashes when it searches for printers while a VPN
+such as WireGuard is active. This package includes a workaround.</p>
+<p><strong>Not affiliated with or supported by Flashforge or Flathub.</strong>
+FlashPrint is proprietary and not hosted here: Flatpak downloads it from the
+vendor's server during installation.</p>
+<h2>Install</h2>
+<pre>flatpak remote-add --user --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo
+flatpak remote-add --user flashprint @URL@/flashprint.flatpakrepo
+flatpak install --user flashprint com.flashforge.FlashPrint</pre>
+<p>If FlashPrint from Flathub is installed, remove it first. Your settings are kept:</p>
+<pre>flatpak uninstall --user com.flashforge.FlashPrint</pre>
+<p><a href="https://github.com/mrmstn/com.flashforge.FlashPrint">Source code and issues</a></p>
+</html>

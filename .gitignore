@@ -1,3 +1,8 @@
 .flatpak-builder
 build/
 repo/
+.devenv*
+devenv.local.nix
+*.flatpak
+/site/
+/.flatpak/
