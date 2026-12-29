@@ -34,6 +34,20 @@
             ]
         },
         {
+            "name": "ifaddrs-shim",
+            "buildsystem": "simple",
+            "build-commands": [
+                "cc $CPPFLAGS $CFLAGS -Wall -Wextra -fPIC -shared $LDFLAGS -o ifaddrs-shim.so ifaddrs-shim.c",
+                "install -D ifaddrs-shim.so /app/lib/ifaddrs-shim.so"
+            ],
+            "sources": [
+                {
+                    "type": "file",
+                    "path": "ifaddrs-shim.c"
+                }
+            ]
+        },
+        {
             "name": "FlashPrint",
             "buildsystem": "simple",
             "build-commands": [
@@ -90,7 +104,7 @@
                     "type": "script",
                     "dest-filename": "flashprint.sh",
                     "commands": [
-                        "LD_LIBRARY_PATH=/app/extra/lib/ exec /app/extra/share/FlashPrint5/FlashPrint \"$@\""
+                        "LD_LIBRARY_PATH=/app/extra/lib/ LD_PRELOAD=/app/lib/ifaddrs-shim.so${LD_PRELOAD:+:$LD_PRELOAD} exec /app/extra/share/FlashPrint5/FlashPrint \"$@\""
                     ]
                 },
                 {
