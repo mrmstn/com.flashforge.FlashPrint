@@ -76,6 +76,7 @@
                     "size": 26972620,
                     "x-checker-data": {
                         "type": "html",
+                        "is-main-source": true,
                         "url": "http://www.ishare3d.com/3dapp/public/FlashPrint-5/appInfo1",
                         "version-pattern": "linux64Ver=([\\d\\.-]+)",
                         "url-template": "FlashPrint/flashprint${major}_${version}_amd64.deb",

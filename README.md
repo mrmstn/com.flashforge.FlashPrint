@@ -31,6 +31,9 @@ separate from your own Flatpaks.
 Pushes to `master` are built, tested, signed and published to GitHub Pages.
 A weekly build reports SDK updates that break the package.
 
+A weekly check asks the vendor's server for a new FlashPrint version and opens a
+pull request. Merging it publishes the update.
+
 ## AI disclosure
 
 The shim, tests, manifest changes and CI in this fork were written with the

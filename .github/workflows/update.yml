@@ -1,0 +1,63 @@
+name: Check for new FlashPrint version
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "43 5 * * 1"
+
+permissions: {}
+
+concurrency: update
+
+jobs:
+  update:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: write
+      pull-requests: write
+      actions: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      BASE: ${{ github.ref_name }}
+      BRANCH: new-flashprint-version
+    steps:
+      # GitHub disables schedules after 60 days without commits. Enabling them
+      # again resets that.
+      - name: Keep schedules enabled
+        run: |
+          gh workflow enable update.yml
+          gh workflow enable build.yml
+
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          submodules: true
+
+      - name: Check vendor server
+        run: |
+          docker run --rm -v "$PWD:/work" -w /work \
+            ghcr.io/flathub-infra/flatpak-external-data-checker@sha256:a8b777a17dbcadd12d38f2ea687a189a728b4901b8e5fa1030f13d728fa24e19 \
+            --edit-only --filter-type=extra-data com.flashforge.FlashPrint.json
+
+      # A pull request instead of a direct update: the vendor offers the
+      # download over plain HTTP only, so a human should look at it.
+      - name: Open pull request
+        run: |
+          if git diff --quiet; then
+            echo "FlashPrint is up to date" >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          version="$(grep -oP 'flashprint5_\K[0-9.]+(?=_amd64)' com.flashforge.FlashPrint.json)"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git switch -C "$BRANCH"
+          git commit -am "Update FlashPrint to $version"
+          git push --force origin "$BRANCH"
+          if [ -z "$(gh pr list --head "$BRANCH" --base "$BASE" --json number --jq '.[].number')" ]; then
+            gh pr create --head "$BRANCH" --base "$BASE" \
+              --title "Update FlashPrint to $version" \
+              --body "Found on the vendor's update server. Before merging, check that the build passes and test the printer search with a VPN active. If it works without \`ifaddrs-shim.c\`, the shim can be removed."
+          fi
+          # Pushes made with this token do not start workflows on their own
+          gh workflow run build.yml --ref "$BRANCH"
