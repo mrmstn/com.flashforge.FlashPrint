@@ -34,8 +34,10 @@ jobs:
       - uses: cachix/cachix-action@982fc1dcbd6f7b2fc2fffb14df5755bd482f4a1d # v18.0.0
         with:
           name: devenv
+      # nixpkgs still has 2.4.0, whose downloads stall
       - name: Install devenv
-        run: nix profile install nixpkgs#devenv
+        timeout-minutes: 10
+        run: nix profile install --accept-flake-config github:cachix/devenv/v2.5.0
 
       # The steps of `devenv test`, separated for readable logs and timeouts
       - name: Set up devenv
