@@ -24,7 +24,7 @@ separate from your own Flatpaks.
 
 | Command | Purpose |
 | --- | --- |
-| `devenv test` | Build, then run all tests (same as CI) |
+| `devenv test` | Build, then run all tests, like CI |
 | `devenv shell fp-run` | Start the FlashPrint built here |
 | `devenv shell fp-bundle` | Export `FlashPrint.flatpak` |
 

@@ -37,10 +37,19 @@ jobs:
       - name: Install devenv
         run: nix profile install nixpkgs#devenv
 
-      - name: Build and test
-        run: devenv test
+      # The steps of `devenv test`, separated for readable logs and timeouts
+      - name: Set up devenv
+        timeout-minutes: 8
+        run: devenv --no-tui shell -- true
+      - name: Build
+        timeout-minutes: 25
+        run: devenv --no-tui shell -- fp-build
+      - name: Test
+        timeout-minutes: 5
+        run: devenv --no-tui shell -- fp-test
       - name: Create bundle
-        run: devenv shell fp-bundle
+        timeout-minutes: 5
+        run: devenv --no-tui shell -- fp-bundle
 
       # FlashPrint itself is not in the bundle, Flatpak downloads it on install
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2

@@ -1,4 +1,6 @@
 inputs:
-  # Not devenv-nixpkgs: it lacks a cached build of a flatpak-builder dependency
+  # The channel tarball instead of github:NixOS/nixpkgs, whose download from the
+  # GitHub API stalled in CI. Not devenv-nixpkgs either: it lacks a cached build
+  # of a flatpak-builder dependency.
   nixpkgs:
-    url: github:NixOS/nixpkgs/nixos-unstable
+    url: https://channels.nixos.org/nixos-unstable/nixexprs.tar.xz
