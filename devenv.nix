@@ -23,6 +23,8 @@ in
       exec = ''
         set -euo pipefail
         cd "$DEVENV_ROOT"
+        # Nix sets this to 1980, but Flatpak compares commit dates for updates
+        unset SOURCE_DATE_EPOCH
         flatpak remote-add --user --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo
         flatpak-builder --user --install --install-deps-from=flathub \
           --default-branch=stable --force-clean --disable-rofiles-fuse \
